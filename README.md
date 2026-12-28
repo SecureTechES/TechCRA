@@ -19,7 +19,7 @@
 | Datos | Ficticios (8 abonados de demostración) |
 | Certificación / homologación | ❌ No certificado ni autorizado |
 
-Varias acciones están simuladas o pendientes de conectar (telefonía PBX/SIP, canal inverso, visor de cámaras, visor de planos, alarma manual).
+Varias acciones están simuladas o pendientes de conectar (telefonía PBX/SIP, canal inverso, visor de cámaras, visor de planos).
 
 ## Aviso importante
 
@@ -42,7 +42,10 @@ Interfaz web de una sola página que simula la operativa de un operador de CRA:
 
 **Gestión de alarmas**
 - Cola de alarmas por prioridad, contadores y mensajes de estado.
-- Patrón de acción paso a paso (verificar cámaras, contactar con el cliente y contactos, avisar a acuda/vigilante, registrar resolución).
+- Patrón de acción según la señal, con el resultado de cada paso (cámaras, llamadas, policía o bomberos, acuda, servicio técnico).
+- Escalado: una señal más grave sube la prioridad de la alarma abierta y avisa al operador.
+- Aviso de alarma confirmada (reglas de la Orden INT/316/2011, pendientes de validar).
+- Alarma manual, aviso sonoro y exportación del registro a CSV.
 - Resolución con códigos configurables, palabra clave y notas.
 - Suspensión de alarmas con motivo y duración, con vencimiento automático.
 - Cierre rápido para averías y sin comunicación, con «deshacer».
@@ -64,7 +67,7 @@ Interfaz web de una sola página que simula la operativa de un operador de CRA:
 
 ## Tecnología
 
-- HTML + CSS + JavaScript puro, en un único archivo: `CRA_Operator.html`.
+- HTML + CSS + JavaScript puro: `CRA_Operator.html` (interfaz) y `alarmas.js` (lógica de alarmas).
 - Sin dependencias ni proceso de compilación.
 
 ## Uso
@@ -72,7 +75,8 @@ Interfaz web de una sola página que simula la operativa de un operador de CRA:
 ```bash
 git clone https://github.com/SecureTechES/TechCRA.git
 cd TechCRA
-# Abre CRA_Operator.html en el navegador
+# Abre CRA_Operator.html en el navegador (alarmas.js debe estar en la misma carpeta)
+node --test   # pruebas de la lógica de alarmas
 ```
 
 Usa siempre datos de prueba. No conectes instalaciones ni clientes reales.
@@ -81,8 +85,7 @@ Usa siempre datos de prueba. No conectes instalaciones ni clientes reales.
 
 Consulta [`TODO.md`](TODO.md) para el análisis detallado. En resumen:
 
-- Lógica de señales: una señal nueva no escala una alarma si el abonado ya tiene avería, sin comunicación o alarma en gestión.
-- El registro de eventos no es inmutable ni exportable (no equivale a un libro-registro).
+- El registro de eventos no es inmutable (no equivale a un libro-registro).
 - Sin autenticación ni roles; credenciales de CCTV visibles en el cliente.
 - Sin backend, persistencia ni receptor real de protocolos de alarma.
 
